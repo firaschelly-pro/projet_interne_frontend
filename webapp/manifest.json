@@ -1,0 +1,118 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "projetinternefrontendf.projetinternefrontendf",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.3",
+      "toolsId": "04909572-cae8-4115-8452-e4b455d8a1d1"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zsb_purreq/srvd/sap/zsd_purreq/0001/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.136.9",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "projetinternefrontendf.projetinternefrontendf.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "projetinternefrontendf.projetinternefrontendf.view",
+        "async": true,
+        "viewPath": "projetinternefrontendf.projetinternefrontendf.view"
+      },
+      "routes": [
+        {
+          "name": "RouteProjet_Interne",
+          "pattern": ":?query:",
+          "target": [
+            "TargetProjet_Interne"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetProjet_Interne": {
+          "id": "Projet_Interne",
+          "name": "Projet_Interne"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "projetinternefrontendf.projetinternefrontendf.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
