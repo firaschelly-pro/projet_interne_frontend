@@ -1,0 +1,58 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="projetinternefrontendf.projetinternefrontendf.controller.Main">
+    <Page title="Purchase Requisition">
+        <content>
+            <!-- Barre de recherche globale -->
+            <Toolbar>
+                <SearchField width="100%" placeholder="Rechercher..." liveChange="onSearch"/>
+            </Toolbar>
+
+            <!-- Table des entêtes -->
+            <Table id="headerTable" items="{/PurchaseReqHeader}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Purchase Requisition Headers" level="H2"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                
+                    <Column><Text text="Last Change Date"/></Column>
+                    <Column><Text text="Purchase Requisition"/></Column>
+                    <Column><Text text="Description"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Active" press="onHeaderSelect">
+                        <cells>
+                          
+                            <Text text="{LastChangeDateTime}"/>
+                            <Text text="{PurchaseRequisition}"/>
+                            <Text text="{PurReqnDescription}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+            <!-- Table des items -->
+            <Table id="itemTable" items="{/PurchaseReqItem}">
+                <headerToolbar>
+                    <Toolbar>
+                        <Title text="Items for Selected Header" level="H2"/>
+                    </Toolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="Item Number"/></Column>
+                    <Column><Text text="Material"/></Column>
+                    <Column><Text text="Quantity"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{ItemNumber}"/>
+                            <Text text="{Material}"/>
+                            <Text text="{Quantity}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

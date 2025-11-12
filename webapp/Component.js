@@ -1,26 +1,24 @@
 sap.ui.define([
     "sap/ui/core/UIComponent",
-    "projetinternefrontendf/projetinternefrontendf/model/models"
-], (UIComponent, models) => {
+    "sap/ui/model/odata/v4/ODataModel"
+], function (UIComponent, ODataModel) {
     "use strict";
 
     return UIComponent.extend("projetinternefrontendf.projetinternefrontendf.Component", {
         metadata: {
-            manifest: "json",
-            interfaces: [
-                "sap.ui.core.IAsyncContentCreation"
-            ]
+            manifest: "json"
         },
 
-        init() {
-            // call the base component's init function
+        init: function () {
             UIComponent.prototype.init.apply(this, arguments);
-
-            // set the device model
-            this.setModel(models.createDeviceModel(), "device");
-
-            // enable routing
             this.getRouter().initialize();
+
+            // Crée le modèle OData V4 si le manifest ne suffit pas
+            var oModel = new sap.ui.model.odata.v4.ODataModel({
+                serviceUrl: "/sap/opu/odata4/sap/zsb_purreq/srvd/sap/zsd_purreq/0001/",
+                synchronizationMode: "None"
+            });
+            this.setModel(oModel);
         }
     });
 });

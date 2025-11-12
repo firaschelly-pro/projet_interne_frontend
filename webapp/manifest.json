@@ -17,12 +17,13 @@
     },
     "dataSources": {
       "mainService": {
-        "uri": "/sap/opu/odata4/sap/zsb_purreq/srvd/sap/zsd_purreq/0001/",
+        "uri": "https://my402136.s4hana.cloud.sap/sap/opu/odata4/sap/zsb_purreq/srvd/sap/zsd_purreq/0001/",
         "type": "OData",
         "settings": {
           "annotations": [],
           "localUri": "localService/mainService/metadata.xml",
-          "odataVersion": "4.0"
+          "odataVersion": "4.0",
+          "useBatch": false
         }
       }
     }
@@ -44,7 +45,7 @@
     }
   },
   "sap.ui5": {
-    "flexEnabled": true,
+    "flexEnabled": false,
     "dependencies": {
       "minUI5Version": "1.136.9",
       "libs": {
@@ -68,6 +69,7 @@
         "preload": true,
         "settings": {
           "operationMode": "Server",
+          "synchronizationMode": "None",
           "autoExpandSelect": true,
           "earlyRequests": true
         }
@@ -88,9 +90,8 @@
         "transition": "slide",
         "type": "View",
         "viewType": "XML",
-        "path": "projetinternefrontendf.projetinternefrontendf.view",
-        "async": true,
-        "viewPath": "projetinternefrontendf.projetinternefrontendf.view"
+        "viewPath": "projetinternefrontendf.projetinternefrontendf.view",
+        "async": true
       },
       "routes": [
         {
@@ -99,12 +100,23 @@
           "target": [
             "TargetProjet_Interne"
           ]
+        },
+        {
+          "name": "Main",
+          "pattern": "Main",
+          "target": [
+            "MainTarget"
+          ]
         }
       ],
       "targets": {
         "TargetProjet_Interne": {
           "id": "Projet_Interne",
           "name": "Projet_Interne"
+        },
+        "MainTarget": {
+          "id": "Main",
+          "name": "Main"
         }
       }
     },
